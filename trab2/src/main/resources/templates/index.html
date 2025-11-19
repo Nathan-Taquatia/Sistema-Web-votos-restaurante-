@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Votação - cadastrar</title>
+
+    <style>
+        /* bordinha bonita */
+
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    .container {
+        border: 2px solid #000;
+        padding: 20px;
+        width: fit-content;
+    }
+
+    form label {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    input {
+        margin-left: 5px;
+    }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Votação diária</h1>
+
+    <form th:action="@{/votar}" method="post">
+        <label>Funcionário:
+            <input type="text" name="funcionario" required/>
+        </label>
+
+        <label>Restaurante:
+            <input type="text" name="restaurante" required/>
+        </label>
+
+        <button type="submit">Votar</button>
+    </form>
+
+    <div th:if="${mensagem}">
+        <p th:text="${mensagem}" style="color:green"></p>
+    </div>
+
+    <div th:if="${erro}">
+        <p th:text="${erro}" style="color:red"></p>
+    </div>
+
+    <p><a th:href="@{/resultados}">Apurar votação</a></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+        border: 2px solid #000;
+          padding: 20px;
+         width: fit-content;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Resultados (ordenado por votos)</h1>
+
+    <table border="1">
+        <thead>
+        <tr><th>Restaurante</th><th>Votos</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${resultados}">
+            <td th:text="${r.restaurante}">Restaurante</td>
+            <td th:text="${r.votos}">0</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/}">Voltar</a></p>
+</div>
+
+</body>
+</html>
